@@ -48,7 +48,7 @@
     <p>تطبيق القرآن والأذكار ومواقيت الصلاة واتجاه القبلة والبث المباشر للحرمين، مع التسميع والتلقين والمصحف الملوّن بأحكام التجويد.</p>
     <div class="meta">النسخة 3.1.104 • حوالي 187.7 ميجا • أندرويد</div>
     <a class="btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-3.1.104/Ilm-Yuntafa-Bih-3.1.104.apk">⬇ تحميل علم ينتفع به</a>
-    <div class="downloads">عدد التحميلات: <span id="ilm-downloads">…</span></div>
+    <div class="downloads">عدد التحميلات: <span id="ilm-downloads">14</span></div>
     <h3>شاهد «علم ينتفع به»</h3>
     <p class="sub">فيديو يعرّفك بالبرنامج وأقسامه من الداخل، وصور من داخل البرنامج</p>
     <video controls preload="metadata" poster="images/video-poster.jpg" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-video/ilm-yantaf3-v28.mp4"></video>
@@ -78,7 +78,7 @@
     <p>برنامج أوفلاين لجدولة وحسابات المدرسين والأكاديميات والطلاب: حصص ومدفوعات وتنبيهات، من غير إنترنت.</p>
     <div class="meta">النسخة التجريبية 1.19.19 • تجربة 3 أيام، والتفعيل من خلال المطوّر • أندرويد</div>
     <a class="btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/didy-1.19.19-trial/DIDY-Planner-1.19.19-trial.apk">⬇ تحميل DIDY Planner التجريبية</a>
-    <div class="downloads">عدد التحميلات: <span id="didy-downloads">…</span></div>
+    <div class="downloads">عدد التحميلات: <span id="didy-downloads">11</span></div>
     <h3>شاهد DIDY Planner</h3>
     <p class="sub">فيديو يعرّفك بالبرنامج، وصور من داخل البرنامج</p>
     <video controls preload="metadata" poster="images/didy-video-poster.jpg" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/didy-video/didy-planner-video.mp4"></video>
@@ -113,8 +113,9 @@
 </footer>
 <script>
 fetch('https://api.github.com/repos/z0725501-cmyk/amr-amen-apps/releases?per_page=100')
-  .then(function(r){return r.json();})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(releases){
+    if(!Array.isArray(releases)) return;
     var totals={'ilm-downloads':0,'didy-downloads':0};
     releases.forEach(function(release){
       (release.assets||[]).forEach(function(asset){
@@ -123,13 +124,12 @@ fetch('https://api.github.com/repos/z0725501-cmyk/amr-amen-apps/releases?per_pag
       });
     });
     Object.keys(totals).forEach(function(id){
-      document.getElementById(id).textContent=totals[id].toLocaleString('en-US');
+      var el=document.getElementById(id);
+      var baked=parseInt(el.textContent.replace(/[^0-9]/g,''),10)||0;
+      if(totals[id]>baked) el.textContent=totals[id].toLocaleString('en-US');
     });
   })
-  .catch(function(){
-    document.getElementById('ilm-downloads').textContent='—';
-    document.getElementById('didy-downloads').textContent='—';
-  });
+  .catch(function(){ /* keep the number baked into the page */ });
 </script>
 </body>
 </html>

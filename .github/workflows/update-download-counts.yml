@@ -1,0 +1,49 @@
+name: Update download counts
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bake current download counts into index.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/releases?per_page=100" > /tmp/releases.json
+          python3 - <<'PY'
+          import json, re
+          releases = json.load(open('/tmp/releases.json'))
+          totals = {'ilm-downloads': 0, 'didy-downloads': 0}
+          for release in releases:
+              for asset in release.get('assets', []):
+                  name = asset.get('name', '')
+                  if re.match(r'Ilm-Yuntafa-Bih-.*\.apk$', name, re.I):
+                      totals['ilm-downloads'] += asset.get('download_count', 0)
+                  if re.match(r'DIDY-Planner-.*\.apk$', name, re.I):
+                      totals['didy-downloads'] += asset.get('download_count', 0)
+          html = open('index.html').read()
+          for element_id, total in totals.items():
+              html = re.sub(
+                  r'(<span id="%s">)[^<]*(</span>)' % element_id,
+                  r'\g<1>%d\g<2>' % total,
+                  html,
+              )
+          open('index.html', 'w').write(html)
+          print(totals)
+          PY
+      - name: Commit if counts changed
+        run: |
+          if git diff --quiet index.html; then
+            echo "Counts unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Update baked download counts"
+          git push
