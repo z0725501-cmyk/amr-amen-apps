@@ -12,13 +12,20 @@
   header h1{font-size:2.2rem;color:#e8c15a}
   header p{color:#c9d4e8;margin-top:8px;font-size:1.05rem}
   main{max-width:900px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:24px}
-  @media(min-width:720px){main{grid-template-columns:1fr 1fr}}
-  .card{background:#12294d;border:1px solid #e8c15a55;border-radius:20px;padding:28px 24px;text-align:center;display:flex;flex-direction:column}
+  .card{background:#12294d;border:1px solid #e8c15a55;border-radius:20px;padding:28px 24px;text-align:center}
   .card h2{font-size:1.7rem;color:#e8c15a;margin-bottom:10px}
-  .card p{color:#dbe4f3;flex:1}
+  .card p{color:#dbe4f3}
   .meta{color:#9fb2cf;font-size:.95rem;margin:14px 0}
   .btn{display:block;background:linear-gradient(180deg,#f0cd6e,#d9a93b);color:#1a1405;font-weight:800;font-size:1.25rem;text-decoration:none;padding:18px 20px;border-radius:16px;margin-top:8px}
   .btn:active{transform:scale(.98)}
+  .card h3{color:#e8c15a;font-size:1.4rem;margin:28px 0 6px}
+  .card p.sub{color:#c9d4e8;margin-bottom:16px}
+  .card video{width:100%;border-radius:14px;background:#000;display:block}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+  @media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  .gallery figure{text-align:center}
+  .gallery img{width:100%;border-radius:14px;border:1px solid #e8c15a44;display:block}
+  .gallery figcaption{color:#dbe4f3;margin-top:6px;font-size:.95rem}
   section.steps{max-width:900px;margin:0 auto;padding:0 16px 16px}
   .steps .box{background:#12294d;border:1px solid #ffffff22;border-radius:20px;padding:24px}
   .steps h2{color:#e8c15a;margin-bottom:12px;font-size:1.4rem}
@@ -26,16 +33,6 @@
   footer{text-align:center;padding:28px 16px 44px;color:#c9d4e8}
   footer a{color:#e8c15a;font-weight:700}
   .fb{display:inline-block;margin-top:14px;background:#1877f2;color:#fff!important;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:14px;font-size:1.1rem}
-  section.showcase{max-width:900px;margin:0 auto;padding:0 16px 24px}
-  .showcase .box{background:#12294d;border:1px solid #e8c15a55;border-radius:20px;padding:24px}
-  .showcase h2{color:#e8c15a;margin-bottom:6px;font-size:1.5rem;text-align:center}
-  .showcase p.sub{color:#c9d4e8;text-align:center;margin-bottom:16px}
-  .showcase video{width:100%;border-radius:14px;background:#000;display:block}
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
-  @media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr)}}
-  .gallery figure{text-align:center}
-  .gallery img{width:100%;border-radius:14px;border:1px solid #e8c15a44;display:block}
-  .gallery figcaption{color:#dbe4f3;margin-top:6px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -44,34 +41,42 @@
   <p>حمّل البرنامج اللي يناسبك مباشرة من هنا</p>
 </header>
 <main>
-  <article class="card">
+  <article class="card" id="ilm">
     <h2>علم ينتفع به</h2>
     <p>تطبيق القرآن والأذكار ومواقيت الصلاة واتجاه القبلة والبث المباشر للحرمين، مع التسميع والتلقين والمصحف الملوّن بأحكام التجويد.</p>
     <div class="meta">النسخة 3.1.104 • حوالي 187.7 ميجا • أندرويد</div>
     <a class="btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-3.1.104/Ilm-Yuntafa-Bih-3.1.104.apk">⬇ تحميل علم ينتفع به</a>
+    <h3>شاهد «علم ينتفع به»</h3>
+    <p class="sub">فيديو يعرّفك بالبرنامج وأقسامه من الداخل، وصور من داخل البرنامج</p>
+    <video controls preload="metadata" poster="images/video-poster.jpg" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-video/ilm-yantaf3-v28.mp4"></video>
+    <div class="gallery">
+      <figure><img src="images/home-prayer-times.jpg" alt="الشاشة الرئيسية ومواقيت الصلاة" loading="lazy"><figcaption>الشاشة الرئيسية ومواقيت الصلاة</figcaption></figure>
+      <figure><img src="images/coloured-mushaf.jpg" alt="المصحف الملوّن" loading="lazy"><figcaption>المصحف الملوّن</figcaption></figure>
+      <figure><img src="images/mushaf-page.jpg" alt="صفحة من المصحف" loading="lazy"><figcaption>صفحة من المصحف</figcaption></figure>
+      <figure><img src="images/qibla.jpg" alt="اتجاه القبلة" loading="lazy"><figcaption>اتجاه القبلة</figcaption></figure>
+      <figure><img src="images/broadcast.jpg" alt="البث المباشر للحرمين" loading="lazy"><figcaption>البث المباشر للحرمين</figcaption></figure>
+      <figure><img src="images/tasbih.jpg" alt="السبحة الإلكترونية" loading="lazy"><figcaption>السبحة الإلكترونية</figcaption></figure>
+      <figure><img src="images/tasmee.jpg" alt="التسميع" loading="lazy"><figcaption>التسميع</figcaption></figure>
+      <figure><img src="images/search-by-recitation.jpg" alt="البحث بالتلاوة" loading="lazy"><figcaption>البحث بالتلاوة</figcaption></figure>
+      <figure><img src="images/muezzins.jpg" alt="المؤذنون" loading="lazy"><figcaption>المؤذنون</figcaption></figure>
+      <figure><img src="images/reminders.jpg" alt="التذكيرات" loading="lazy"><figcaption>التذكيرات</figcaption></figure>
+      <figure><img src="images/adhan-settings.jpg" alt="أذان وإقامة كل صلاة" loading="lazy"><figcaption>أذان وإقامة كل صلاة</figcaption></figure>
+      <figure><img src="images/ramadan-adhkar.jpg" alt="أعمال وفضائل رمضان والأذكار" loading="lazy"><figcaption>أعمال وفضائل رمضان والأذكار</figcaption></figure>
+      <figure><img src="images/tajweed-learning.jpg" alt="تعلّم أحكام التجويد" loading="lazy"><figcaption>تعلّم أحكام التجويد</figcaption></figure>
+      <figure><img src="images/dream-interpretation.jpg" alt="تفسير الأحلام" loading="lazy"><figcaption>تفسير الأحلام</figcaption></figure>
+      <figure><img src="images/illustrated-tajweed.jpg" alt="التجويد المصوّر" loading="lazy"><figcaption>التجويد المصوّر</figcaption></figure>
+      <figure><img src="images/makhraj.jpg" alt="باب المخارج" loading="lazy"><figcaption>باب المخارج</figcaption></figure>
+      <figure><img src="images/tajweed-colours-guide.jpg" alt="دليل ألوان أحكام التجويد" loading="lazy"><figcaption>دليل ألوان أحكام التجويد</figcaption></figure>
+      <figure><img src="images/quick-jump.jpg" alt="الانتقال السريع للسورة والآية" loading="lazy"><figcaption>الانتقال السريع للسورة والآية</figcaption></figure>
+    </div>
   </article>
-  <article class="card">
+  <article class="card" id="didy">
     <h2>DIDY Planner</h2>
     <p>برنامج أوفلاين لجدولة وحسابات المدرسين والأكاديميات والطلاب: حصص ومدفوعات وتنبيهات، من غير إنترنت.</p>
     <div class="meta">النسخة التجريبية 1.19.19 • تجربة 3 أيام، والتفعيل من خلال المطوّر • أندرويد</div>
     <a class="btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/didy-1.19.19-trial/DIDY-Planner-1.19.19-trial.apk">⬇ تحميل DIDY Planner التجريبية</a>
   </article>
 </main>
-<section class="showcase">
-  <div class="box">
-    <h2>شاهد «علم ينتفع به»</h2>
-    <p class="sub">فيديو يعرّفك بالبرنامج وأقسامه من الداخل</p>
-    <video controls preload="metadata" poster="images/video-poster.jpg" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-video/ilm-yantaf3-v28.mp4"></video>
-    <div class="gallery">
-      <figure><img src="images/home.jpg" alt="الشاشة الرئيسية" loading="lazy"><figcaption>الشاشة الرئيسية</figcaption></figure>
-      <figure><img src="images/mushaf.jpg" alt="المصحف" loading="lazy"><figcaption>المصحف</figcaption></figure>
-      <figure><img src="images/qibla.jpg" alt="اتجاه القبلة" loading="lazy"><figcaption>اتجاه القبلة</figcaption></figure>
-      <figure><img src="images/adhkar.jpg" alt="الأذكار" loading="lazy"><figcaption>الأذكار</figcaption></figure>
-      <figure><img src="images/tasbih.jpg" alt="السبحة الإلكترونية" loading="lazy"><figcaption>السبحة الإلكترونية</figcaption></figure>
-      <figure><img src="images/broadcast.jpg" alt="البث المباشر للحرمين" loading="lazy"><figcaption>البث المباشر للحرمين</figcaption></figure>
-    </div>
-  </div>
-</section>
 <section class="steps">
   <div class="box">
     <h2>خطوات التثبيت</h2>
