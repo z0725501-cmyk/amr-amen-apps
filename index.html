@@ -26,6 +26,16 @@
   footer{text-align:center;padding:28px 16px 44px;color:#c9d4e8}
   footer a{color:#e8c15a;font-weight:700}
   .fb{display:inline-block;margin-top:14px;background:#1877f2;color:#fff!important;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:14px;font-size:1.1rem}
+  section.showcase{max-width:900px;margin:0 auto;padding:0 16px 24px}
+  .showcase .box{background:#12294d;border:1px solid #e8c15a55;border-radius:20px;padding:24px}
+  .showcase h2{color:#e8c15a;margin-bottom:6px;font-size:1.5rem;text-align:center}
+  .showcase p.sub{color:#c9d4e8;text-align:center;margin-bottom:16px}
+  .showcase video{width:100%;border-radius:14px;background:#000;display:block}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+  @media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  .gallery figure{text-align:center}
+  .gallery img{width:100%;border-radius:14px;border:1px solid #e8c15a44;display:block}
+  .gallery figcaption{color:#dbe4f3;margin-top:6px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -47,6 +57,21 @@
     <a class="btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/didy-1.19.19-trial/DIDY-Planner-1.19.19-trial.apk">⬇ تحميل DIDY Planner التجريبية</a>
   </article>
 </main>
+<section class="showcase">
+  <div class="box">
+    <h2>شاهد «علم ينتفع به»</h2>
+    <p class="sub">فيديو يعرّفك بالبرنامج وأقسامه من الداخل</p>
+    <video controls preload="metadata" poster="images/video-poster.jpg" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-video/ilm-yantaf3-v28.mp4"></video>
+    <div class="gallery">
+      <figure><img src="images/home.jpg" alt="الشاشة الرئيسية" loading="lazy"><figcaption>الشاشة الرئيسية</figcaption></figure>
+      <figure><img src="images/mushaf.jpg" alt="المصحف" loading="lazy"><figcaption>المصحف</figcaption></figure>
+      <figure><img src="images/qibla.jpg" alt="اتجاه القبلة" loading="lazy"><figcaption>اتجاه القبلة</figcaption></figure>
+      <figure><img src="images/adhkar.jpg" alt="الأذكار" loading="lazy"><figcaption>الأذكار</figcaption></figure>
+      <figure><img src="images/tasbih.jpg" alt="السبحة الإلكترونية" loading="lazy"><figcaption>السبحة الإلكترونية</figcaption></figure>
+      <figure><img src="images/broadcast.jpg" alt="البث المباشر للحرمين" loading="lazy"><figcaption>البث المباشر للحرمين</figcaption></figure>
+    </div>
+  </div>
+</section>
 <section class="steps">
   <div class="box">
     <h2>خطوات التثبيت</h2>
