@@ -32,6 +32,8 @@
   .steps ol{padding-inline-start:22px;color:#dbe4f3}
   footer{text-align:center;padding:28px 16px 44px;color:#c9d4e8}
   footer a{color:#e8c15a;font-weight:700}
+  .downloads{margin-top:14px;color:#e8c15a;font-weight:800;font-size:1.15rem}
+  .downloads span{color:#fff}
   .fb{display:inline-block;margin-top:14px;background:#1877f2;color:#fff!important;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:14px;font-size:1.1rem}
 </style>
 </head>
@@ -46,6 +48,7 @@
     <p>تطبيق القرآن والأذكار ومواقيت الصلاة واتجاه القبلة والبث المباشر للحرمين، مع التسميع والتلقين والمصحف الملوّن بأحكام التجويد.</p>
     <div class="meta">النسخة 3.1.104 • حوالي 187.7 ميجا • أندرويد</div>
     <a class="btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-3.1.104/Ilm-Yuntafa-Bih-3.1.104.apk">⬇ تحميل علم ينتفع به</a>
+    <div class="downloads">عدد التحميلات: <span id="ilm-downloads">…</span></div>
     <h3>شاهد «علم ينتفع به»</h3>
     <p class="sub">فيديو يعرّفك بالبرنامج وأقسامه من الداخل، وصور من داخل البرنامج</p>
     <video controls preload="metadata" poster="images/video-poster.jpg" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/ilm-video/ilm-yantaf3-v28.mp4"></video>
@@ -75,6 +78,7 @@
     <p>برنامج أوفلاين لجدولة وحسابات المدرسين والأكاديميات والطلاب: حصص ومدفوعات وتنبيهات، من غير إنترنت.</p>
     <div class="meta">النسخة التجريبية 1.19.19 • تجربة 3 أيام، والتفعيل من خلال المطوّر • أندرويد</div>
     <a class="btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/didy-1.19.19-trial/DIDY-Planner-1.19.19-trial.apk">⬇ تحميل DIDY Planner التجريبية</a>
+    <div class="downloads">عدد التحميلات: <span id="didy-downloads">…</span></div>
     <h3>شاهد DIDY Planner</h3>
     <p class="sub">فيديو يعرّفك بالبرنامج، وصور من داخل البرنامج</p>
     <video controls preload="metadata" poster="images/didy-video-poster.jpg" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/didy-video/didy-planner-video.mp4"></video>
@@ -107,5 +111,25 @@
   <div>خدمات المطوّر: Amr Amen</div>
   <a class="fb" href="https://www.facebook.com/share/1aJ5h4HVn1/">صفحة Amr Amen على فيسبوك</a>
 </footer>
+<script>
+fetch('https://api.github.com/repos/z0725501-cmyk/amr-amen-apps/releases?per_page=100')
+  .then(function(r){return r.json();})
+  .then(function(releases){
+    var totals={'ilm-downloads':0,'didy-downloads':0};
+    releases.forEach(function(release){
+      (release.assets||[]).forEach(function(asset){
+        if(/^Ilm-Yuntafa-Bih-.*\.apk$/i.test(asset.name)) totals['ilm-downloads']+=asset.download_count||0;
+        if(/^DIDY-Planner-.*\.apk$/i.test(asset.name)) totals['didy-downloads']+=asset.download_count||0;
+      });
+    });
+    Object.keys(totals).forEach(function(id){
+      document.getElementById(id).textContent=totals[id].toLocaleString('en-US');
+    });
+  })
+  .catch(function(){
+    document.getElementById('ilm-downloads').textContent='—';
+    document.getElementById('didy-downloads').textContent='—';
+  });
+</script>
 </body>
 </html>
