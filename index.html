@@ -37,7 +37,12 @@
   .comments{margin-top:32px;border-top:1px solid #e8c15a44;padding-top:8px;text-align:right}
   .comments h3{text-align:center}
   .comments p.sub{text-align:center}
-  .giscus{margin-top:12px}
+  .comment-btn{display:block;background:linear-gradient(180deg,#f0cd6e,#d9a93b);color:#1a1405;font-weight:800;font-size:1.15rem;text-decoration:none;padding:16px 20px;border-radius:16px;margin-top:8px;text-align:center}
+  .comment-list{margin-top:16px;display:grid;gap:10px}
+  .comment-item{background:#0b1e3a;border:1px solid #e8c15a33;border-radius:14px;padding:14px 16px}
+  .comment-item .who{color:#e8c15a;font-weight:700}
+  .comment-item .when{color:#9fb2cf;font-size:.85rem}
+  .no-comments{color:#9fb2cf;text-align:center;margin-top:14px}
   .fb{display:inline-block;margin-top:14px;background:#1877f2;color:#fff!important;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:14px;font-size:1.1rem}
 </style>
 </head>
@@ -78,23 +83,9 @@
     </div>
     <div class="comments">
       <h3>تعليقات على «علم ينتفع به» للمطوّر</h3>
-      <p class="sub">اكتب تعليقك أو ملاحظتك للمطوّر هنا — التعليق بيحتاج حساب GitHub</p>
-      <script src="https://giscus.app/client.js"
-        data-repo="z0725501-cmyk/amr-amen-apps"
-        data-repo-id="R_kgDOWe2msQ"
-        data-category="General"
-        data-category-id="DIC_kwDOWe2msc4DOSTj"
-        data-mapping="specific"
-        data-term="تعليقات علم ينتفع به"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="dark"
-        data-lang="ar"
-        data-loading="lazy"
-        crossorigin="anonymous" async>
-      </script>
+      <p class="sub">دوس الزر واكتب تعليقك أو ملاحظتك للمطوّر — التعليق بيحتاج حساب GitHub، وتعليقك هيظهر هنا على الموقع</p>
+      <a class="comment-btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/1" target="_blank" rel="noopener">✍️ اكتب تعليقك للمطوّر</a>
+      <div class="comment-list" id="ilm-comments"><!-- ilm-comments-start --><p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p><!-- ilm-comments-end --></div>
     </div>
   </article>
   <article class="card" id="didy">
@@ -119,23 +110,9 @@
     </div>
     <div class="comments">
       <h3>تعليقات على DIDY Planner للمطوّر</h3>
-      <p class="sub">اكتب تعليقك أو ملاحظتك للمطوّر هنا — التعليق بيحتاج حساب GitHub</p>
-      <script src="https://giscus.app/client.js"
-        data-repo="z0725501-cmyk/amr-amen-apps"
-        data-repo-id="R_kgDOWe2msQ"
-        data-category="General"
-        data-category-id="DIC_kwDOWe2msc4DOSTj"
-        data-mapping="specific"
-        data-term="تعليقات DIDY Planner"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="dark"
-        data-lang="ar"
-        data-loading="lazy"
-        crossorigin="anonymous" async>
-      </script>
+      <p class="sub">دوس الزر واكتب تعليقك أو ملاحظتك للمطوّر — التعليق بيحتاج حساب GitHub، وتعليقك هيظهر هنا على الموقع</p>
+      <a class="comment-btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/2" target="_blank" rel="noopener">✍️ اكتب تعليقك للمطوّر</a>
+      <div class="comment-list" id="didy-comments"><!-- didy-comments-start --><p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p><!-- didy-comments-end --></div>
     </div>
   </article>
 </main>

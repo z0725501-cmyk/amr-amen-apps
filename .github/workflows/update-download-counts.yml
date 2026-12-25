@@ -36,6 +36,35 @@ jobs:
           open('index.html', 'w').write(html)
           print(totals)
           PY
+      - name: Bake discussion comments into index.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in 1 2; do
+            gh api graphql -f query="{ repository(owner:\"${{ github.repository_owner }}\", name:\"${{ github.event.repository.name }}\") { discussion(number:$n) { comments(first:50) { nodes { author { login } body createdAt } } } } }" > /tmp/discussion-$n.json
+          done
+          python3 - <<'PY'
+          import html as h, json, re
+          page = open('index.html').read()
+          for marker, number in [('ilm', 1), ('didy', 2)]:
+              data = json.load(open('/tmp/discussion-%d.json' % number))
+              nodes = (((data.get('data') or {}).get('repository') or {}).get('discussion') or {}).get('comments', {}).get('nodes', [])
+              if nodes:
+                  items = ''.join(
+                      '<div class="comment-item"><div class="who">%s</div><div>%s</div><div class="when">%s</div></div>' % (
+                          h.escape((c.get('author') or {}).get('login') or 'زائر'),
+                          h.escape(c.get('body') or '').replace('\n', '<br>'),
+                          h.escape((c.get('createdAt') or '')[:10]),
+                      ) for c in nodes)
+              else:
+                  items = '<p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p>'
+              page = re.sub(
+                  r'(<!-- %s-comments-start -->).*?(<!-- %s-comments-end -->)' % (marker, marker),
+                  lambda m: m.group(1) + items + m.group(2),
+                  page, flags=re.S)
+          open('index.html', 'w').write(page)
+          print('comments baked')
+          PY
       - name: Commit if counts changed
         run: |
           if git diff --quiet index.html; then
