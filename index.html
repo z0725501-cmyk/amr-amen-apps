@@ -43,6 +43,14 @@
   .comment-item .who{color:#e8c15a;font-weight:700}
   .comment-item .when{color:#9fb2cf;font-size:.85rem}
   .no-comments{color:#9fb2cf;text-align:center;margin-top:14px}
+
+  .comment-form{display:grid;gap:10px;margin-top:8px}
+  .comment-form input,.comment-form textarea{width:100%;background:#0b1e3a;border:1px solid #e8c15a55;border-radius:14px;color:#f5f1e6;padding:14px 16px;font:inherit;font-size:1.05rem}
+  .comment-form textarea{min-height:110px;resize:vertical}
+  .comment-form button{border:0;cursor:pointer;font:inherit}
+  .comment-status{text-align:center;color:#9fe8b1;font-weight:700;min-height:1.6em}
+  .comment-alt{text-align:center;margin-top:6px}
+  .comment-alt a{color:#e8c15a}
   .fb{display:inline-block;margin-top:14px;background:#1877f2;color:#fff!important;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:14px;font-size:1.1rem}
 </style>
 </head>
@@ -84,8 +92,15 @@
     </div>
     <div class="comments">
       <h3>تعليقات على «علم ينتفع به» للمطوّر</h3>
-      <p class="sub">دوس الزر واكتب تعليقك أو ملاحظتك للمطوّر — التعليق بيحتاج حساب GitHub، وتعليقك هيظهر هنا على الموقع</p>
-      <a class="comment-btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/1" target="_blank" rel="noopener">✍️ اكتب تعليقك للمطوّر</a>
+      <p class="sub">اكتب تعليقك أو ملاحظتك للمطوّر هنا على طول — من غير أي حساب</p>
+      <form class="comment-form" data-program="علم ينتفع به">
+        <input type="text" name="name" placeholder="اسمك (اختياري)" autocomplete="name">
+        <textarea name="message" placeholder="اكتب تعليقك هنا…" required></textarea>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="comment-btn" type="submit">✍️ ابعت تعليقك للمطوّر</button>
+        <div class="comment-status" role="status"></div>
+      </form>
+      <p class="comment-alt">أو علّق على <a href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/1" target="_blank" rel="noopener">مناقشة GitHub</a> لو عندك حساب هناك، وتعليقك هيظهر هنا على الموقع</p>
       <div class="comment-list" id="ilm-comments"><!-- ilm-comments-start --><p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p><!-- ilm-comments-end --></div>
     </div>
   </article>
@@ -111,8 +126,15 @@
     </div>
     <div class="comments">
       <h3>تعليقات على DIDY Planner للمطوّر</h3>
-      <p class="sub">دوس الزر واكتب تعليقك أو ملاحظتك للمطوّر — التعليق بيحتاج حساب GitHub، وتعليقك هيظهر هنا على الموقع</p>
-      <a class="comment-btn" href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/2" target="_blank" rel="noopener">✍️ اكتب تعليقك للمطوّر</a>
+      <p class="sub">اكتب تعليقك أو ملاحظتك للمطوّر هنا على طول — من غير أي حساب</p>
+      <form class="comment-form" data-program="DIDY Planner">
+        <input type="text" name="name" placeholder="اسمك (اختياري)" autocomplete="name">
+        <textarea name="message" placeholder="اكتب تعليقك هنا…" required></textarea>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="comment-btn" type="submit">✍️ ابعت تعليقك للمطوّر</button>
+        <div class="comment-status" role="status"></div>
+      </form>
+      <p class="comment-alt">أو علّق على <a href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/2" target="_blank" rel="noopener">مناقشة GitHub</a> لو عندك حساب هناك، وتعليقك هيظهر هنا على الموقع</p>
       <div class="comment-list" id="didy-comments"><!-- didy-comments-start --><p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p><!-- didy-comments-end --></div>
     </div>
   </article>
@@ -151,6 +173,32 @@ fetch('https://api.github.com/repos/z0725501-cmyk/amr-amen-apps/releases?per_pag
     });
   })
   .catch(function(){ /* keep the number baked into the page */ });
+
+document.querySelectorAll('.comment-form').forEach(function(form){
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var status=form.querySelector('.comment-status');
+    var btn=form.querySelector('button');
+    var name=form.querySelector('[name=name]').value.trim()||'زائر';
+    var message=form.querySelector('[name=message]').value.trim();
+    if(!message) return;
+    btn.disabled=true; status.textContent='جاري إرسال تعليقك…';
+    fetch('https://formsubmit.co/ajax/z0725501@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:name,program:form.dataset.program,message:message,_subject:'تعليق جديد على '+form.dataset.program+' من موقع البرامج',_honey:form.querySelector('[name=_honey]').value})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d && (d.success===true||d.success==='true')){
+        status.textContent='✅ وصل تعليقك للمطوّر، شكرًا ليك!';
+        form.reset();
+      }else{
+        status.textContent='معلش، التعليق ما اتبعتش. جرّب تاني أو علّق على مناقشة GitHub تحت.';
+      }
+    }).catch(function(){
+      status.textContent='معلش، التعليق ما اتبعتش. جرّب تاني أو علّق على مناقشة GitHub تحت.';
+    }).finally(function(){btn.disabled=false;});
+  });
+});
 </script>
 </body>
 </html>
