@@ -44,35 +44,64 @@ jobs:
             gh api graphql -f query="{ repository(owner:\"${{ github.repository_owner }}\", name:\"${{ github.event.repository.name }}\") { discussion(number:$n) { comments(first:50) { nodes { author { login } body createdAt } } } } }" > /tmp/discussion-$n.json
           done
           python3 - <<'PY'
-          import html as h, json, re
+          import datetime, html as h, json, os, re, urllib.request
           page = open('index.html').read()
+          archive = {'ilm': [], 'didy': []}
+          if os.path.exists('comments.json'):
+              try: archive = json.load(open('comments.json'))
+              except Exception: pass
           for marker, number in [('ilm', 1), ('didy', 2)]:
+              known = {c.get('id'): c for c in archive.get(marker, []) if c.get('id')}
+              try:
+                  ns = 'amr-amen-%s-comments-7871c600' % marker
+                  headers = {'User-Agent': 'Mozilla/5.0'}
+                  req = urllib.request.Request('https://mantledb.sh/v2/list/' + ns, headers=headers)
+                  listing = json.load(urllib.request.urlopen(req, timeout=30))
+                  for entry in listing.get('entries', []):
+                      path = entry.get('path', '')
+                      if not path.startswith('comments/'):
+                          continue
+                      req = urllib.request.Request('https://mantledb.sh/v2/%s/%s' % (ns, path), headers=headers)
+                      val = json.load(urllib.request.urlopen(req, timeout=30))
+                      if isinstance(val, dict) and val.get('message'):
+                          val['id'] = path[9:]
+                          known[path[9:]] = val
+              except Exception as e:
+                  print('mantledb fetch failed', marker, e)
+              archive[marker] = sorted(known.values(), key=lambda c: c.get('ts') or 0, reverse=True)[:200]
               data = json.load(open('/tmp/discussion-%d.json' % number))
               nodes = (((data.get('data') or {}).get('repository') or {}).get('discussion') or {}).get('comments', {}).get('nodes', [])
-              if nodes:
-                  items = ''.join(
-                      '<div class="comment-item"><div class="who">%s</div><div>%s</div><div class="when">%s</div></div>' % (
-                          h.escape((c.get('author') or {}).get('login') or 'زائر'),
-                          h.escape(c.get('body') or '').replace('\n', '<br>'),
-                          h.escape((c.get('createdAt') or '')[:10]),
-                      ) for c in nodes)
-              else:
+              items = ''.join(
+                  '<div class="comment-item" data-cid="%s"><div class="who">%s</div><div>%s</div><div class="when">%s</div></div>' % (
+                      h.escape(str(c.get('id') or ''), quote=True),
+                      h.escape(str(c.get('name') or 'زائر')),
+                      h.escape(str(c.get('message') or '')).replace('\n', '<br>'),
+                      h.escape(datetime.datetime.utcfromtimestamp((c.get('ts') or 0)/1000).strftime('%Y-%m-%d') if c.get('ts') else ''),
+                  ) for c in archive[marker])
+              items += ''.join(
+                  '<div class="comment-item"><div class="who">%s</div><div>%s</div><div class="when">%s</div></div>' % (
+                      h.escape((c.get('author') or {}).get('login') or 'زائر'),
+                      h.escape(c.get('body') or '').replace('\n', '<br>'),
+                      h.escape((c.get('createdAt') or '')[:10]),
+                  ) for c in nodes)
+              if not items:
                   items = '<p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p>'
               page = re.sub(
                   r'(<!-- %s-comments-start -->).*?(<!-- %s-comments-end -->)' % (marker, marker),
                   lambda m: m.group(1) + items + m.group(2),
                   page, flags=re.S)
           open('index.html', 'w').write(page)
+          json.dump(archive, open('comments.json', 'w'), ensure_ascii=False, indent=1)
           print('comments baked')
           PY
       - name: Commit if counts changed
         run: |
-          if git diff --quiet index.html; then
+          if git diff --quiet -- index.html comments.json; then
             echo "Counts unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html comments.json
           git commit -m "Update baked download counts"
           git push

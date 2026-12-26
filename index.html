@@ -93,15 +93,15 @@
     <div class="comments">
       <h3>تعليقات على «علم ينتفع به» للمطوّر</h3>
       <p class="sub">اكتب تعليقك أو ملاحظتك للمطوّر هنا على طول — من غير أي حساب</p>
-      <form class="comment-form" data-program="علم ينتفع به">
+      <form class="comment-form" data-program="علم ينتفع به" data-key="ilm" data-list="ilm-comments">
         <input type="text" name="name" placeholder="اسمك (اختياري)" autocomplete="name">
         <textarea name="message" placeholder="اكتب تعليقك هنا…" required></textarea>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <button class="comment-btn" type="submit">✍️ ابعت تعليقك للمطوّر</button>
+        <button class="comment-btn" type="submit">✍️ انشر تعليقك هنا</button>
         <div class="comment-status" role="status"></div>
       </form>
       <p class="comment-alt">أو علّق على <a href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/1" target="_blank" rel="noopener">مناقشة GitHub</a> لو عندك حساب هناك، وتعليقك هيظهر هنا على الموقع</p>
-      <div class="comment-list" id="ilm-comments"><!-- ilm-comments-start --><p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p><!-- ilm-comments-end --></div>
+      <div class="comment-list" id="ilm-comments"><!-- ilm-comments-start --><div class="comment-item" data-cid="1798289631678-test7871c600"><div class="who">اختبار</div><div>تعليق اختبار للتأكد إن التعليقات بتظهر على الصفحة</div><div class="when">2026-12-26</div></div><!-- ilm-comments-end --></div>
     </div>
   </article>
   <article class="card" id="didy">
@@ -127,11 +127,11 @@
     <div class="comments">
       <h3>تعليقات على DIDY Planner للمطوّر</h3>
       <p class="sub">اكتب تعليقك أو ملاحظتك للمطوّر هنا على طول — من غير أي حساب</p>
-      <form class="comment-form" data-program="DIDY Planner">
+      <form class="comment-form" data-program="DIDY Planner" data-key="didy" data-list="didy-comments">
         <input type="text" name="name" placeholder="اسمك (اختياري)" autocomplete="name">
         <textarea name="message" placeholder="اكتب تعليقك هنا…" required></textarea>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <button class="comment-btn" type="submit">✍️ ابعت تعليقك للمطوّر</button>
+        <button class="comment-btn" type="submit">✍️ انشر تعليقك هنا</button>
         <div class="comment-status" role="status"></div>
       </form>
       <p class="comment-alt">أو علّق على <a href="https://github.com/z0725501-cmyk/amr-amen-apps/discussions/2" target="_blank" rel="noopener">مناقشة GitHub</a> لو عندك حساب هناك، وتعليقك هيظهر هنا على الموقع</p>
@@ -174,28 +174,76 @@ fetch('https://api.github.com/repos/z0725501-cmyk/amr-amen-apps/releases?per_pag
   })
   .catch(function(){ /* keep the number baked into the page */ });
 
+var COMMENTS_NS={ilm:'amr-amen-ilm-comments-7871c600',didy:'amr-amen-didy-comments-7871c600'};
+function commentEl(c){
+  var item=document.createElement('div'); item.className='comment-item';
+  if(c.id) item.dataset.cid=c.id;
+  var who=document.createElement('div'); who.className='who'; who.textContent=c.name||'زائر';
+  var body=document.createElement('div'); body.textContent=c.message||'';
+  var when=document.createElement('div'); when.className='when';
+  when.textContent=c.ts?new Date(c.ts).toLocaleDateString('ar-EG'):'';
+  item.appendChild(who); item.appendChild(body); item.appendChild(when);
+  return item;
+}
+function loadComments(key,listId){
+  var list=document.getElementById(listId); if(!list) return;
+  fetch('https://mantledb.sh/v2/list/'+COMMENTS_NS[key])
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      var paths=((data&&data.entries)||[]).map(function(e){return e.path;})
+        .filter(function(p){return p.indexOf('comments/')===0;})
+        .sort().reverse().slice(0,100);
+      if(!paths.length) return null;
+      return Promise.all(paths.map(function(p){
+        return fetch('https://mantledb.sh/v2/'+COMMENTS_NS[key]+'/'+p)
+          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(val){ if(val) val.id=p.slice(9); return val; })
+          .catch(function(){ return null; });
+      }));
+    })
+    .then(function(rows){
+      if(!rows||!rows.length) return;
+      var seen={};
+      list.querySelectorAll('[data-cid]').forEach(function(el){seen[el.dataset.cid]=1;});
+      var frag=document.createDocumentFragment(); var added=0;
+      rows.forEach(function(val){
+        if(!val||!val.message||seen[val.id]) return;
+        frag.appendChild(commentEl(val)); added++;
+      });
+      if(added){
+        var empty=list.querySelector('.no-comments'); if(empty) empty.remove();
+        list.insertBefore(frag,list.firstChild);
+      }
+    }).catch(function(){});
+}
+loadComments('ilm','ilm-comments');
+loadComments('didy','didy-comments');
+
 document.querySelectorAll('.comment-form').forEach(function(form){
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var status=form.querySelector('.comment-status');
     var btn=form.querySelector('button');
-    var name=form.querySelector('[name=name]').value.trim()||'زائر';
-    var message=form.querySelector('[name=message]').value.trim();
-    if(!message) return;
-    btn.disabled=true; status.textContent='جاري إرسال تعليقك…';
-    fetch('https://formsubmit.co/ajax/z0725501@gmail.com',{
+    var name=form.querySelector('[name=name]').value.trim().slice(0,60)||'زائر';
+    var message=form.querySelector('[name=message]').value.trim().slice(0,1000);
+    if(!message||form.querySelector('[name=_honey]').value) return;
+    var now=Date.now();
+    var id=now+'-'+Math.random().toString(36).slice(2,9);
+    var comment={name:name,message:message,ts:now};
+    btn.disabled=true; status.textContent='جاري نشر تعليقك…';
+    fetch('https://mantledb.sh/v2/'+COMMENTS_NS[form.dataset.key]+'/comments/'+id,{
       method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:name,program:form.dataset.program,message:message,_subject:'تعليق جديد على '+form.dataset.program+' من موقع البرامج',_honey:form.querySelector('[name=_honey]').value})
-    }).then(function(r){return r.json();}).then(function(d){
-      if(d && (d.success===true||d.success==='true')){
-        status.textContent='✅ وصل تعليقك للمطوّر، شكرًا ليك!';
-        form.reset();
-      }else{
-        status.textContent='معلش، التعليق ما اتبعتش. جرّب تاني أو علّق على مناقشة GitHub تحت.';
-      }
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(comment)
+    }).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      var list=document.getElementById(form.dataset.list);
+      var empty=list.querySelector('.no-comments'); if(empty) empty.remove();
+      comment.id=id; list.insertBefore(commentEl(comment),list.firstChild);
+      status.textContent='✅ اتنشر تعليقك هنا على الصفحة، شكرًا ليك!';
+      form.reset();
     }).catch(function(){
-      status.textContent='معلش، التعليق ما اتبعتش. جرّب تاني أو علّق على مناقشة GitHub تحت.';
+      status.textContent='معلش، التعليق ما اتنشرش. جرّب تاني.';
     }).finally(function(){btn.disabled=false;});
   });
 });
