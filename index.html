@@ -27,6 +27,9 @@
   .gallery figure{text-align:center;background:rgba(11,30,58,.65);border:1px solid #e8c15a33;border-radius:16px;padding:8px 8px 10px}
   .gallery img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #e8c15a44;display:block;background:#0b1e3a}
   .gallery figcaption{color:#dbe4f3;margin-top:8px;font-size:.92rem;line-height:1.45;min-height:2.7em;display:flex;align-items:center;justify-content:center}
+  .gallery.wide{grid-template-columns:1fr}
+  @media(min-width:720px){.gallery.wide{grid-template-columns:repeat(2,1fr)}}
+  .gallery.wide img{aspect-ratio:5/3;object-fit:contain}
   section.steps{max-width:900px;margin:0 auto;padding:0 16px 16px}
   .steps .box{background:rgba(18,41,77,.92);box-shadow:0 10px 34px rgba(0,0,0,.35);border:1px solid #ffffff22;border-radius:20px;padding:24px}
   .steps h2{color:#e8c15a;margin-bottom:12px;font-size:1.4rem}
@@ -71,6 +74,13 @@
     <h3>شاهد «لوكا»</h3>
     <p class="sub">فيديو يعرّفك بالبرنامج</p>
     <video controls preload="metadata" src="https://github.com/z0725501-cmyk/amr-amen-apps/releases/download/loka-1.5.19/loka-explainer.mp4"></video>
+    <div class="gallery wide">
+      <figure><img src="images/loka-incoming.jpg" alt="الوارد في برنامج لوكا" loading="lazy"><figcaption>الوارد</figcaption></figure>
+      <figure><img src="images/loka-outgoing.jpg" alt="الصادر في برنامج لوكا" loading="lazy"><figcaption>الصادر</figcaption></figure>
+      <figure><img src="images/loka-workers.jpg" alt="العاملين في برنامج لوكا" loading="lazy"><figcaption>العاملين</figcaption></figure>
+      <figure><img src="images/loka-aggregate.jpg" alt="المواقف المجمعة في برنامج لوكا" loading="lazy"><figcaption>المواقف المجمعة</figcaption></figure>
+      <figure><img src="images/loka-day.jpg" alt="موقف اليوم في برنامج لوكا" loading="lazy"><figcaption>موقف اليوم</figcaption></figure>
+    </div>
   </article>
   <article class="card" id="ilm">
     <h2>علم ينتفع به</h2>
