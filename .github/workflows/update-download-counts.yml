@@ -46,11 +46,11 @@ jobs:
           python3 - <<'PY'
           import datetime, html as h, json, os, re, urllib.request
           page = open('index.html').read()
-          archive = {'ilm': [], 'didy': []}
+          archive = {'loka': [], 'ilm': [], 'didy': []}
           if os.path.exists('comments.json'):
               try: archive = json.load(open('comments.json'))
               except Exception: pass
-          for marker, number in [('ilm', 1), ('didy', 2)]:
+          for marker, number in [('loka', None), ('ilm', 1), ('didy', 2)]:
               known = {c.get('id'): c for c in archive.get(marker, []) if c.get('id')}
               try:
                   ns = 'amr-amen-%s-comments-7871c600' % marker
@@ -69,7 +69,7 @@ jobs:
               except Exception as e:
                   print('mantledb fetch failed', marker, e)
               archive[marker] = sorted(known.values(), key=lambda c: c.get('ts') or 0, reverse=True)[:200]
-              data = json.load(open('/tmp/discussion-%d.json' % number))
+              data = json.load(open('/tmp/discussion-%d.json' % number)) if number else {}
               nodes = (((data.get('data') or {}).get('repository') or {}).get('discussion') or {}).get('comments', {}).get('nodes', [])
               items = ''.join(
                   '<div class="comment-item" data-cid="%s"><div class="who">%s</div><div>%s</div><div class="when">%s</div></div>' % (

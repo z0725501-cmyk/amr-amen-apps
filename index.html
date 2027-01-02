@@ -87,6 +87,18 @@
       <figure><img src="images/loka-aggregate.jpg" alt="المواقف المجمعة في برنامج لوكا" loading="lazy"><figcaption>المواقف المجمعة</figcaption></figure>
       <figure><img src="images/loka-day.jpg" alt="موقف اليوم في برنامج لوكا" loading="lazy"><figcaption>موقف اليوم</figcaption></figure>
     </div>
+    <div class="comments">
+      <h3>تعليقات على «لوكا» للمطوّر</h3>
+      <p class="sub">اكتب تعليقك أو ملاحظتك للمطوّر هنا على طول — من غير أي حساب</p>
+      <form class="comment-form" data-program="لوكا" data-key="loka" data-list="loka-comments">
+        <input type="text" name="name" placeholder="اسمك (اختياري)" autocomplete="name">
+        <textarea name="message" placeholder="اكتب تعليقك هنا…" required></textarea>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="comment-btn" type="submit">✍️ انشر تعليقك هنا</button>
+        <div class="comment-status" role="status"></div>
+      </form>
+      <div class="comment-list" id="loka-comments"><!-- loka-comments-start --><p class="no-comments">لسة مفيش تعليقات — كن أول واحد يكتب تعليقه للمطوّر</p><!-- loka-comments-end --></div>
+    </div>
   </article>
   <article class="card" id="ilm">
     <h2>علم ينتفع به</h2>
@@ -205,7 +217,7 @@ fetch('https://api.github.com/repos/z0725501-cmyk/amr-amen-apps/releases?per_pag
   })
   .catch(function(){ /* keep the number baked into the page */ });
 
-var COMMENTS_NS={ilm:'amr-amen-ilm-comments-7871c600',didy:'amr-amen-didy-comments-7871c600'};
+var COMMENTS_NS={loka:'amr-amen-loka-comments-7871c600',ilm:'amr-amen-ilm-comments-7871c600',didy:'amr-amen-didy-comments-7871c600'};
 function commentEl(c){
   var item=document.createElement('div'); item.className='comment-item';
   if(c.id) item.dataset.cid=c.id;
@@ -247,6 +259,7 @@ function loadComments(key,listId){
       }
     }).catch(function(){});
 }
+loadComments('loka','loka-comments');
 loadComments('ilm','ilm-comments');
 loadComments('didy','didy-comments');
 
