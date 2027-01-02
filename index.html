@@ -58,6 +58,8 @@
   .fb{display:inline-block;margin-top:14px;background:#1877f2;color:#fff!important;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:14px;font-size:1.1rem}
   .yt{display:inline-block;margin-top:16px;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;padding:16px 34px;border-radius:14px;font-size:1.25rem;box-shadow:0 8px 24px rgba(255,0,0,.35)}
   .yt:active{transform:scale(.98)}
+  .visitors{margin-top:14px;color:#e8c15a;font-weight:800;font-size:1.15rem}
+  .visitors span{color:#fff}
 </style>
 </head>
 <body>
@@ -65,6 +67,7 @@
   <h1>برامج Amr Amen</h1>
   <p>حمّل البرنامج اللي يناسبك مباشرة من هنا</p>
   <a class="yt" href="https://youtube.com/@amramenai-x4c" target="_blank" rel="noopener">▶ رجاء متابعة وتفعيل زر الجرس ليصلك كل جديد</a>
+  <div class="visitors">👥 عدد زوار الصفحة: <span id="visitor-count">200</span></div>
 </header>
 <main>
   <article class="card" id="loka">
@@ -275,6 +278,19 @@ document.querySelectorAll('.comment-form').forEach(function(form){
     }).finally(function(){btn.disabled=false;});
   });
 });
+
+(function(){
+  var NS='amr-amen-visitors-7871c600', BASE=200;
+  var el=document.getElementById('visitor-count'); if(!el) return;
+  var id=Date.now()+'-'+Math.random().toString(36).slice(2,9);
+  fetch('https://mantledb.sh/v2/'+NS+'/visits/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ts:Date.now()})})
+    .then(function(){ return fetch('https://mantledb.sh/v2/list/'+NS); })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      var n=((data&&data.entries)||[]).filter(function(e){return e.path.indexOf('visits/')===0;}).length;
+      el.textContent=(BASE+n).toLocaleString('en-US');
+    }).catch(function(){ /* keep 200 baked in */ });
+})();
 </script>
 </body>
 </html>
